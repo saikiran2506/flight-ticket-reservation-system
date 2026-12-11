@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Admin dashboard</h2>
+  <p>Confirmed bookings: <strong>{{ stats['n'] }}</strong> · Revenue: <strong>₹{{ '%.0f'|format(stats['revenue']) }}</strong></p>
+</div>
+<div class="card">
+  <h3>Add flight</h3>
+  <form class="grid" method="post" action="{{ url_for('add_flight') }}">
+    <div><label>Flight no</label><input name="flight_no" required></div>
+    <div><label>Origin</label><input name="origin" required></div>
+    <div><label>Destination</label><input name="destination" required></div>
+    <div><label>Departure</label><input type="datetime-local" name="departure" required></div>
+    <div><label>Arrival</label><input type="datetime-local" name="arrival" required></div>
+    <div><label>Price (₹)</label><input type="number" step="0.01" min="0" name="price" required></div>
+    <div><label>Seats</label><input type="number" min="1" name="seats" required></div>
+    <button>Add</button>
+  </form>
+</div>
+<div class="card">
+  <h3>All flights</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Flight</th><th>Route</th><th>Departs</th><th>Price</th><th>Seats</th><th></th></tr>
+    {% for f in flights %}
+    <tr><td>{{ f['flight_no'] }}</td><td>{{ f['origin'] }} → {{ f['destination'] }}</td>
+      <td>{{ f['departure']|dt }}</td><td>₹{{ '%.0f'|format(f['price']) }}</td>
+      <td>{{ f['seats_available'] }}/{{ f['seats_total'] }}</td>
+      <td><form method="post" action="{{ url_for('delete_flight', flight_id=f['id']) }}"
+                onsubmit="return confirm('Delete flight?')"><button class="danger">Delete</button></form></td></tr>
+    {% endfor %}
+  </table></div>
+</div>
+{% endblock %}

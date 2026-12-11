@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ origin }} → {{ dest }} {% if date %}<span class="muted">on {{ date }}</span>{% endif %}</h2>
+  {% if flights %}
+  <div class="table-wrap"><table>
+    <tr><th>Flight</th><th>Departs</th><th>Arrives</th><th>Price</th><th>Seats</th><th></th></tr>
+    {% for f in flights %}
+    <tr>
+      <td>{{ f['flight_no'] }}</td><td>{{ f['departure']|dt }}</td><td>{{ f['arrival']|dt }}</td>
+      <td>₹{{ '%.0f'|format(f['price']) }}</td><td>{{ f['seats_available'] }}</td>
+      <td>{% if f['seats_available'] > 0 %}<a class="btn" href="{{ url_for('book', flight_id=f['id']) }}">Book</a>
+          {% else %}<span class="muted">Sold out</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">No flights found. Try another route or date.</p>{% endif %}
+</div>
+{% endblock %}

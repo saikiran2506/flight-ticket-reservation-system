@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Book {{ flight['flight_no'] }}: {{ flight['origin'] }} → {{ flight['destination'] }}</h2>
+  <p class="muted">{{ flight['departure']|dt }} · ₹{{ '%.0f'|format(flight['price']) }} · {{ flight['seats_available'] }} seats left</p>
+  <form class="grid" method="post">
+    <div><label>Passenger name</label><input name="passenger_name" required></div>
+    <div><label>Age</label><input type="number" name="passenger_age" min="1" max="119" required></div>
+    <button>Confirm booking</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Find your flight</h2>
+  <form class="grid" action="{{ url_for('search') }}" method="get">
+    <div><label>From</label><input name="origin" list="cities" required></div>
+    <div><label>To</label><input name="destination" list="cities" required></div>
+    <div><label>Date (optional)</label><input type="date" name="date"></div>
+    <button type="submit">Search</button>
+    <datalist id="cities">{% for c in cities %}<option value="{{ c }}">{% endfor %}</datalist>
+  </form>
+</div>
+{% endblock %}

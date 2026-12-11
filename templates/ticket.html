@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card ticket">
+  <p class="muted">E-TICKET · PNR <strong>{{ b['pnr'] }}</strong> · <span class="badge {{ b['status'] }}">{{ b['status'] }}</span></p>
+  <div class="route">{{ b['origin'] }} → {{ b['destination'] }}</div>
+  <p>Flight <strong>{{ b['flight_no'] }}</strong></p>
+  <p>Departs: {{ b['departure']|dt }}<br>Arrives: {{ b['arrival']|dt }}</p>
+  <p>Passenger: <strong>{{ b['passenger_name'] }}</strong> (age {{ b['passenger_age'] }}) · Seat <strong>{{ b['seat_no'] }}</strong></p>
+  <p>Fare: ₹{{ '%.0f'|format(b['price']) }}</p>
+</div>
+<p class="noprint"><button onclick="window.print()">Print ticket</button></p>
+{% endblock %}
